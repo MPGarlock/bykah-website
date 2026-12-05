@@ -51,7 +51,7 @@ export default function FindUsPage() {
         React.createElement('h1', { style: { fontFamily: "'Cormorant Garamond',serif", fontSize: 64, lineHeight: 1.05, color: GOLD_LIGHT, fontWeight: 700, marginBottom: 20 } },
           'Where to ', React.createElement('span', { style: { fontStyle: 'italic', color: GOLD } }, 'Find Us')
         ),
-        React.createElement('p', { style: { fontSize: 17, color: '#5A6B85', lineHeight: 1.75, maxWidth: 520, margin: '0 auto' } },
+        React.createElement('p', { style: { fontSize: 17, color: '#8B9BB4', lineHeight: 1.75, maxWidth: 520, margin: '0 auto' } },
           'Listen, watch, and follow along - wherever you get your content, we are there.')
       )
     ),
@@ -61,7 +61,7 @@ export default function FindUsPage() {
         React.createElement('div', { style: { textAlign: 'center', marginBottom: 48 } },
           React.createElement('div', { style: { fontSize: 11, color: GOLD, textTransform: 'uppercase', letterSpacing: '0.15em', marginBottom: 14 } }, 'Listen'),
           React.createElement('h2', { className: 'find-h2', style: { fontFamily: "'Cormorant Garamond',serif", fontSize: 48, color: GOLD_LIGHT, fontWeight: 700, marginBottom: 14 } }, 'Listen to the Podcast'),
-          React.createElement('p', { style: { fontSize: 16, color: '#5A6B85', maxWidth: 460, margin: '0 auto' } }, 'New episodes every week. Subscribe on your favorite platform to never miss a release.')
+          React.createElement('p', { style: { fontSize: 16, color: '#8B9BB4', maxWidth: 460, margin: '0 auto' } }, 'New episodes every week. Subscribe on your favorite platform to never miss a release.')
         ),
         React.createElement('div', { className: 'find-platform-grid', style: { display: 'grid', gridTemplateColumns: 'repeat(3,1fr)', gap: 24 } },
           PODCAST_PLATFORMS.map(function(p) {
@@ -80,7 +80,7 @@ export default function FindUsPage() {
         React.createElement('div', { style: { textAlign: 'center', marginBottom: 48 } },
           React.createElement('div', { style: { fontSize: 11, color: GOLD, textTransform: 'uppercase', letterSpacing: '0.15em', marginBottom: 14 } }, 'Watch'),
           React.createElement('h2', { className: 'find-h2', style: { fontFamily: "'Cormorant Garamond',serif", fontSize: 48, color: GOLD_LIGHT, fontWeight: 700, marginBottom: 14 } }, 'Watch on YouTube'),
-          React.createElement('p', { style: { fontSize: 16, color: '#5A6B85', maxWidth: 500, margin: '0 auto' } }, 'Every episode available as full video. Subscribe to the channel and watch as we release new content.')
+          React.createElement('p', { style: { fontSize: 16, color: '#8B9BB4', maxWidth: 500, margin: '0 auto' } }, 'Every episode available as full video. Subscribe to the channel and watch as we release new content.')
         ),
         React.createElement('div', { style: { position: 'relative', paddingBottom: '56.25%', height: 0, borderRadius: 16, overflow: 'hidden', border: '1px solid rgba(255,255,255,0.08)', boxShadow: '0 12px 48px rgba(0,0,0,0.4)', marginBottom: 32 } },
           React.createElement('iframe', { src: 'https://www.youtube.com/embed/videoseries?list=' + YOUTUBE_PLAYLIST, title: 'Buy Your Kids A House - YouTube', allow: 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share', allowFullScreen: true, style: { position: 'absolute', top: 0, left: 0, width: '100%', height: '100%', border: 0 } })
@@ -96,7 +96,7 @@ export default function FindUsPage() {
         React.createElement('div', { style: { textAlign: 'center', marginBottom: 48 } },
           React.createElement('div', { style: { fontSize: 11, color: GOLD, textTransform: 'uppercase', letterSpacing: '0.15em', marginBottom: 14 } }, 'Follow Along'),
           React.createElement('h2', { className: 'find-h2', style: { fontFamily: "'Cormorant Garamond',serif", fontSize: 48, color: GOLD_LIGHT, fontWeight: 700, marginBottom: 14 } }, 'Stay Connected'),
-          React.createElement('p', { style: { fontSize: 16, color: '#5A6B85', maxWidth: 460, margin: '0 auto' } }, 'Behind-the-scenes content, tips, and updates between episodes.')
+          React.createElement('p', { style: { fontSize: 16, color: '#8B9BB4', maxWidth: 460, margin: '0 auto' } }, 'Behind-the-scenes content, tips, and updates between episodes.')
         ),
         React.createElement('div', { className: 'find-social-grid', style: { display: 'grid', gridTemplateColumns: 'repeat(4,1fr)', gap: 20 } },
           SOCIAL_LINKS.map(function(s) {

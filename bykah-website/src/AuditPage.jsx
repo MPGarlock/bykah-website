@@ -156,7 +156,7 @@ export default function AuditPage() {
       ),
 
       React.createElement('section', { style: { maxWidth: '700px', margin: '0 auto', padding: '0 24px 80px', textAlign: 'center' } },
-        React.createElement('p', { style: { fontSize: '0.8rem', color: '#3a4d65' } }, 'These sessions are educational and coaching in nature, not licensed financial advice.')
+        React.createElement('p', { style: { fontSize: '0.8rem', color: '#7C8CA6' } }, 'These sessions are educational and coaching in nature, not licensed financial advice.')
       )
     )
   );

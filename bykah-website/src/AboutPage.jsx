@@ -164,7 +164,7 @@ export default function AboutPage() {
       React.createElement('p', {
         style: {
           fontSize: 17,
-          color: '#5A6B85',
+          color: '#8B9BB4',
           lineHeight: 1.75,
           maxWidth: 560,
         }
@@ -216,7 +216,7 @@ export default function AboutPage() {
         React.createElement('p', {
           style: {
             fontSize: 16,
-            color: '#5A6B85',
+            color: '#8B9BB4',
             lineHeight: 1.75,
             marginBottom: 36,
           }
@@ -266,7 +266,7 @@ export default function AboutPage() {
             }
           }, 'Buy Your Kids A House'),
           React.createElement('div', {
-            style: { fontSize: 12, color: '#3A4D65', marginTop: 4 }
+            style: { fontSize: 12, color: '#7C8CA6', marginTop: 4 }
           }, '2025 For educational purposes only. Not financial advice.')
         )
       )
