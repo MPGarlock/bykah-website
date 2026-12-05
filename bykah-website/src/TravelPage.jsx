@@ -191,7 +191,7 @@ export default function TravelPage() {
         </div>
 
         {/* Footer note */}
-        <p style={{ color: '#5A6B85', fontSize: '0.8rem', textAlign: 'center', lineHeight: '1.6' }}>
+        <p style={{ color: '#8B9BB4', fontSize: '0.8rem', textAlign: 'center', lineHeight: '1.6' }}>
           Links on this page may include affiliate partnerships that support the BYKAH podcast at no extra cost to you.
         </p>
 

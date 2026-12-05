@@ -7,6 +7,11 @@ import FreeToolsPage from './FreeToolsPage';
 import PodcastPage from './PodcastPage';
 import TravelPage from './TravelPage';
 
+const NAV_HREFS = {
+  "Home": "/", "Free Tools": "/free-tools", "Tools We Use": "/tools", "Work With Us": "/audit",
+  "App": "https://app.buyyourkidsahouse.com", "Find Us": "/find-us", "Podcast": "/podcast",
+  "Travel": "/travel", "Book": "/#book", "About": "/about",
+};
 const NAV_LINKS = ["Home", "Free Tools", "Tools We Use", "Work With Us", "App", "Find Us", "Podcast", "Travel", "Book", "About"];
 const BUZZSPROUT_RSS = "https://feeds.buzzsprout.com/2592972.rss";
 const YOUTUBE_UPLOADS_PLAYLIST = "UU4P62EIdue26eTmidTzg9Pw"; // UC UU = channel's uploads playlist
@@ -40,7 +45,7 @@ const TOOLS = [
 ];
 
 const APP_MODULES = [
-  { icon: "", title: "Budget Tracker", desc: "Live 50-30-20 tracking synced to your bank accounts." },
+  { icon: "", title: "Budget Tracker", desc: "Live 50-30-20 tracking. Import transactions from your bank." },
   { icon: "", title: "Investment Tracker", desc: "Watch your portfolio grow toward your Forever Number." },
   { icon: "", title: "Retirement Goal", desc: "Target amount, timeline, monthly contribution needed." },
   { icon: "", title: "Kids House Fund", desc: "Project future home prices and what to invest today." },
@@ -241,6 +246,12 @@ function FAQSection() {
 export default function Website() {
   const scrollY = useScrollY();
   const [mobileMenu, setMobileMenu] = useState(false);
+  useEffect(() => {
+    if (window.location.hash) {
+      const el = document.getElementById(window.location.hash.slice(1));
+      if (el) setTimeout(() => el.scrollIntoView({ behavior: "smooth" }), 100);
+    }
+  }, []);
 
   const isToolsPage = window.location.pathname.startsWith('/tools');
   const isAuditPage = window.location.pathname.startsWith('/audit');
@@ -300,7 +311,9 @@ export default function Website() {
         ::-webkit-scrollbar { width: 6px; }
         ::-webkit-scrollbar-track { background: #060E1A; }
         ::-webkit-scrollbar-thumb { background: #C9973A; border-radius: 3px; }
-        .nav-link { cursor: pointer; font-family: 'DM Sans',sans-serif; font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; color: #5A6B85; transition: color 0.2s; padding: 6px 0; border-bottom: 1px solid transparent; }
+        .nav-link { cursor: pointer; font-family: 'DM Sans',sans-serif; font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; color: #8B9BB4; transition: color 0.2s; padding: 6px 0; border-bottom: 1px solid transparent; }
+        .footer-link { color: #8B9BB4; transition: color 0.2s; }
+        .footer-link:hover { color: #C9973A; }
         .nav-link:hover { color: #C9973A; border-bottom-color: rgba(201,151,58,0.4); }
         .ep-row { transition: background 0.2s; cursor: pointer; }
         .ep-row:hover { background: rgba(201,151,58,0.06) !important; }
@@ -365,22 +378,16 @@ export default function Website() {
         padding: "0 40px",
       }}>
         <div className="nav-inner" style={{ maxWidth: 1140, margin: "0 auto", display: "flex", alignItems: "center", justifyContent: "space-between", height: 68 }}>
-          <div style={{ cursor: "pointer" }} onClick={() => { window.location.href = "/"; }}>
+          <a href="/" aria-label="Buy Your Kids A House home" style={{ textDecoration: "none" }}>
             <div className="nav-logo-main" style={{ fontFamily: "'Cormorant Garamond',serif", fontSize: 20, color: "#E8D5A3", fontWeight: 700, letterSpacing: "0.01em", lineHeight: 1 }}>Buy Your Kids</div>
             <div className="nav-logo-sub" style={{ fontFamily: "'Cormorant Garamond',serif", fontSize: 11, color: "#C9973A", letterSpacing: "0.25em", textTransform: "uppercase" }}>A House</div>
-          </div>
+          </a>
           <div className="nav-links-desktop" style={{ display: "flex", gap: 36, alignItems: "center" }}>
-            {NAV_LINKS.map(l => <span key={l} className="nav-link" style={{cursor:"pointer"}} onClick={() => {
-              if (l === "Home") window.location.href = "/";
-              if (l === "Free Tools") window.location.href = "/free-tools";
-              if (l === "Tools We Use") window.location.href = "/tools";
-              if (l === "Work With Us") window.location.href = "/audit";
-              if (l === "About") window.location.href = "/about";
-                        if (l === "Find Us") window.location.href = "/find-us";
-        if (l === "Podcast") window.location.href = "/podcast";
-        if (l === "Travel") window.location.href = "/travel";
-              if (l === "App") window.open("https://app.buyyourkidsahouse.com", "_blank");
-            }}>{l}</span>)}
+            {NAV_LINKS.map(l => {
+              const ext = l === "App";
+              return <a key={l} href={NAV_HREFS[l]} className="nav-link" style={{ textDecoration: "none" }}
+                {...(ext ? { target: "_blank", rel: "noopener noreferrer" } : {})}>{l}</a>;
+            })}
             <button className="cta-btn nav-cta-desktop"
               onClick={() => window.open("https://app.buyyourkidsahouse.com", "_blank")}
               style={{
@@ -401,18 +408,9 @@ export default function Website() {
       {/* MOBILE DRAWER */}
       <div className="mobile-drawer">
         {NAV_LINKS.map(l => (
-          <span key={l} className="nav-link" onClick={() => {
-            setMobileMenu(false);
-            if (l === "Home") window.location.href = "/";
-            if (l === "Free Tools") window.location.href = "/free-tools";
-            if (l === "Tools We Use") window.location.href = "/tools";
-            if (l === "Work With Us") window.location.href = "/audit";
-            if (l === "About") window.location.href = "/about";
-                            if (l === "Find Us") window.location.href = "/find-us";
-        if (l === "Podcast") window.location.href = "/podcast";
-        if (l === "Travel") window.location.href = "/travel";
-            if (l === "App") window.open("https://app.buyyourkidsahouse.com", "_blank");
-          }}>{l}</span>
+          <a key={l} href={NAV_HREFS[l]} className="nav-link" style={{ textDecoration: "none" }}
+            onClick={() => setMobileMenu(false)}
+            {...(l === "App" ? { target: "_blank", rel: "noopener noreferrer" } : {})}>{l}</a>
         ))}
         <button className="cta-btn" onClick={() => { setMobileMenu(false); window.open("https://app.buyyourkidsahouse.com", "_blank"); }} style={{
           marginTop: 12, padding: "13px 22px", borderRadius: 10, border: "none",
@@ -452,7 +450,7 @@ export default function Website() {
               <span style={{ fontStyle: "italic", color: "#C9973A" }}>Own a Home</span><br />
               Before They Need One.
             </h1>
-            <p style={{ fontSize: 17, color: "#5A6B85", lineHeight: 1.75, maxWidth: 480, marginBottom: 40 }}>
+            <p style={{ fontSize: 17, color: "#8B9BB4", lineHeight: 1.75, maxWidth: 480, marginBottom: 40 }}>
               The tools, strategies, and community to build generational wealth starting with a plan to put your kids in a home before they ever ask for help.
             </p>
             <div className="cta-button-row" style={{ display: "flex", gap: 14, flexWrap: "wrap", marginBottom: 48 }}>
@@ -464,7 +462,7 @@ export default function Website() {
               {[["47+", "Episodes"], ["12K+", "Subscribers"], ["Free", "Tools"]].map(([n, l]) => (
                 <div key={l}>
                   <div className="stat-num" style={{ fontFamily: "'Cormorant Garamond',serif", fontSize: 32, color: "#E8D5A3", fontWeight: 700 }}>{n}</div>
-                  <div style={{ fontSize: 12, color: "#3A4D65", textTransform: "uppercase", letterSpacing: "0.08em" }}>{l}</div>
+                  <div style={{ fontSize: 12, color: "#7C8CA6", textTransform: "uppercase", letterSpacing: "0.08em" }}>{l}</div>
                 </div>
               ))}
             </div>
@@ -475,10 +473,10 @@ export default function Website() {
             <div style={{ background: "linear-gradient(135deg,rgba(201,151,58,0.12),rgba(201,151,58,0.03))", border: "1px solid rgba(201,151,58,0.2)", borderRadius: 24, padding: 36 }}>
               <div style={{ fontSize: 11, textTransform: "uppercase", letterSpacing: "0.12em", color: "#C9973A", marginBottom: 10 }}>Your Forever Number</div>
               <div className="forever-amount" style={{ fontFamily: "'Cormorant Garamond',serif", fontSize: 52, color: "#E8D5A3", fontWeight: 700, marginBottom: 6 }}>$85,714</div>
-              <div style={{ fontSize: 13, color: "#5A6B85", marginBottom: 28 }}>Invest this earn $500/mo forever without touching principal</div>
+              <div style={{ fontSize: 13, color: "#8B9BB4", marginBottom: 28 }}>Invest this earn $500/mo forever without touching principal</div>
               <div style={{ marginBottom: 24 }}>
                 <div style={{ display: "flex", justifyContent: "space-between", marginBottom: 8 }}>
-                  <span style={{ fontSize: 12, color: "#5A6B85" }}>Progress to Forever Number</span>
+                  <span style={{ fontSize: 12, color: "#8B9BB4" }}>Progress to Forever Number</span>
                   <span style={{ fontSize: 12, color: "#C9973A", fontWeight: 600 }}>49.7%</span>
                 </div>
                 <div style={{ height: 8, background: "rgba(255,255,255,0.07)", borderRadius: 4 }}>
@@ -493,7 +491,7 @@ export default function Website() {
                   ["Kids Fund", "On Track "],
                 ].map(([l, v]) => (
                   <div key={l} style={{ background: "rgba(255,255,255,0.04)", borderRadius: 10, padding: "12px 14px" }}>
-                    <div style={{ fontSize: 10, color: "#3A4D65", textTransform: "uppercase", letterSpacing: "0.06em", marginBottom: 4 }}>{l}</div>
+                    <div style={{ fontSize: 10, color: "#7C8CA6", textTransform: "uppercase", letterSpacing: "0.06em", marginBottom: 4 }}>{l}</div>
                     <div style={{ fontFamily: "'Cormorant Garamond',serif", fontSize: 20, color: "#CBD5E8", fontWeight: 600 }}>{v}</div>
                   </div>
                 ))}
@@ -513,7 +511,7 @@ export default function Website() {
             <div style={{ textAlign: "center", marginBottom: 64 }}>
               <div style={{ fontSize: 11, color: "#C9973A", textTransform: "uppercase", letterSpacing: "0.15em", marginBottom: 14 }}>Free Resources</div>
               <h2 className="h-section" style={{ fontFamily: "'Cormorant Garamond',serif", fontSize: 48, color: "#E8D5A3", fontWeight: 700, marginBottom: 14 }}>Start Here It's Free</h2>
-              <p style={{ fontSize: 16, color: "#5A6B85", maxWidth: 480, margin: "0 auto" }}>Two powerful Excel tools to get your finances organized today. No credit card. No catch.</p>
+              <p style={{ fontSize: 16, color: "#8B9BB4", maxWidth: 480, margin: "0 auto" }}>Two powerful Excel tools to get your finances organized today. No credit card. No catch.</p>
             </div>
           </FadeIn>
           <div className="g-2col" style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 28, marginBottom: 60 }}>
@@ -524,7 +522,7 @@ export default function Website() {
                   <div style={{ display: "inline-block", padding: "4px 12px", borderRadius: 20, background: `rgba(201,151,58,0.15)`, border: `1px solid rgba(201,151,58,0.3)`, fontSize: 11, color: "#C9973A", fontWeight: 600, letterSpacing: "0.06em", marginBottom: 20 }}>{tool.tag}</div>
                   <div style={{ fontSize: 32, marginBottom: 14 }}>{tool.icon}</div>
                   <h3 style={{ fontFamily: "'Cormorant Garamond',serif", fontSize: 26, color: "#E8D5A3", fontWeight: 700, marginBottom: 10 }}>{tool.title}</h3>
-                  <p style={{ fontSize: 14, color: "#5A6B85", lineHeight: 1.7, marginBottom: 28 }}>{tool.desc}</p>
+                  <p style={{ fontSize: 14, color: "#8B9BB4", lineHeight: 1.7, marginBottom: 28 }}>{tool.desc}</p>
                   <EmailCapture label="Download Free" placeholder="Enter your email" dark formId={MAILCHIMP_LIST_ID} redirectUrl="/free-tools" />
                 </div>
               </FadeIn>
@@ -540,13 +538,13 @@ export default function Website() {
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-end", marginBottom: 64, flexWrap: "wrap", gap: 24 }}>
               <div>
                 <div style={{ fontSize: 11, color: "#C9973A", textTransform: "uppercase", letterSpacing: "0.15em", marginBottom: 14 }}>The Full System</div>
-                <h2 className="h-section" style={{ fontFamily: "'Cormorant Garamond',serif", fontSize: 48, color: "#E8D5A3", fontWeight: 700, maxWidth: 520 }}>One App. Five Modules. Your Entire Financial Future.</h2>
+                <h2 className="h-section" style={{ fontFamily: "'Cormorant Garamond',serif", fontSize: 48, color: "#E8D5A3", fontWeight: 700, maxWidth: 520 }}>One App. Every Tool. Your Entire Financial Future.</h2>
               </div>
               <div className="pricing-tiers" style={{ display: "flex", gap: 12 }}>
-                {[["Free", "Manual tracking", "#3A4D65", "#1A2B4A"], ["Plus\n$9/mo", "All 5 modules", "#C9973A", "rgba(201,151,58,0.15)"], ["Pro\n$15/mo", "Live account sync", "#E8D5A3", "rgba(201,151,58,0.08)"]].map(([tier, sub, color, bg]) => (
-                  <div key={tier} style={{ background: bg, border: `1px solid ${color === "#3A4D65" ? "rgba(255,255,255,0.06)" : "rgba(201,151,58,0.3)"}`, borderRadius: 14, padding: "16px 20px", textAlign: "center", minWidth: 100 }}>
+                {[["Free", "Manual tracking", "#8B9BB4", "#1A2B4A"], ["Plus\n$9/mo", "All modules", "#C9973A", "rgba(201,151,58,0.15)"], ["Pro\n$15/mo", "Bank sync (soon)", "#E8D5A3", "rgba(201,151,58,0.08)"]].map(([tier, sub, color, bg]) => (
+                  <div key={tier} style={{ background: bg, border: `1px solid ${color === "#8B9BB4" ? "rgba(255,255,255,0.06)" : "rgba(201,151,58,0.3)"}`, borderRadius: 14, padding: "16px 20px", textAlign: "center", minWidth: 100 }}>
                     <div style={{ fontFamily: "'Cormorant Garamond',serif", fontSize: 18, color, fontWeight: 700, whiteSpace: "pre-line", lineHeight: 1.2 }}>{tier}</div>
-                    <div style={{ fontSize: 11, color: "#3A4D65", marginTop: 6 }}>{sub}</div>
+                    <div style={{ fontSize: 11, color: "#7C8CA6", marginTop: 6 }}>{sub}</div>
                   </div>
                 ))}
               </div>
@@ -558,7 +556,7 @@ export default function Website() {
                 <div className="module-card" style={{ background: "rgba(255,255,255,0.04)", border: "1px solid rgba(255,255,255,0.07)", borderRadius: 16, padding: "24px 20px" }}>
                   <div style={{ fontSize: 28, marginBottom: 14 }}>{m.icon}</div>
                   <div style={{ fontFamily: "'Cormorant Garamond',serif", fontSize: 18, color: "#E8D5A3", fontWeight: 700, marginBottom: 8 }}>{m.title}</div>
-                  <div style={{ fontSize: 13, color: "#3A4D65", lineHeight: 1.6 }}>{m.desc}</div>
+                  <div style={{ fontSize: 13, color: "#7C8CA6", lineHeight: 1.6 }}>{m.desc}</div>
                 </div>
               </FadeIn>
             ))}
@@ -566,8 +564,8 @@ export default function Website() {
           <FadeIn>
             <div className="connect-panel" style={{ background: "linear-gradient(135deg,rgba(201,151,58,0.1),rgba(201,151,58,0.03))", border: "1px solid rgba(201,151,58,0.2)", borderRadius: 20, padding: "36px 40px", display: "flex", alignItems: "center", justifyContent: "space-between", gap: 40, flexWrap: "wrap" }}>
               <div>
-                <div style={{ fontFamily: "'Cormorant Garamond',serif", fontSize: 28, color: "#E8D5A3", fontWeight: 700, marginBottom: 8 }}>Connect your accounts. Track automatically.</div>
-                <div style={{ fontSize: 14, color: "#5A6B85" }}>Powered by Plaid bank-level security, read-only access. Your Forever Fund progress updates in real time.</div>
+                <div style={{ fontFamily: "'Cormorant Garamond',serif", fontSize: 28, color: "#E8D5A3", fontWeight: 700, marginBottom: 8 }}>Automatic bank sync is coming.</div>
+                <div style={{ fontSize: 14, color: "#8B9BB4" }}>Start free today with manual tracking and bank imports. Read-only account sync for Pro members is on the way.</div>
               </div>
               <button className="cta-btn" style={{ padding: "15px 36px", borderRadius: 12, border: "none", background: "linear-gradient(135deg,#C9973A,#A07828)", color: "#0D1B2E", fontFamily: "'DM Sans',sans-serif", fontWeight: 700, fontSize: 15, boxShadow: "0 8px 32px rgba(201,151,58,0.3)", whiteSpace: "nowrap", }} onClick={() => window.open("https://app.buyyourkidsahouse.com", "_blank")}>Start Free Upgrade Anytime </button>
             </div>
@@ -582,7 +580,7 @@ export default function Website() {
             <div style={{ textAlign: "center", marginBottom: 56 }}>
               <div style={{ fontSize: 11, color: "#C9973A", textTransform: "uppercase", letterSpacing: "0.15em", marginBottom: 14 }}>The Podcast</div>
               <h2 className="h-section" style={{ fontFamily: "'Cormorant Garamond',serif", fontSize: 48, color: "#E8D5A3", fontWeight: 700, marginBottom: 14 }}>New Episodes Every Week</h2>
-              <p style={{ fontSize: 16, color: "#5A6B85", maxWidth: 480, margin: "0 auto 36px" }}>Real strategies for parents who want to give their kids a head start not just talk about it.</p>
+              <p style={{ fontSize: 16, color: "#8B9BB4", maxWidth: 480, margin: "0 auto 36px" }}>Real strategies for parents who want to give their kids a head start not just talk about it.</p>
               <div style={{ display: "flex", gap: 12, justifyContent: "center", flexWrap: "wrap" }}>
                 {PLATFORMS.map(p => (
                   <a key={p.name} href={p.url} target="_blank" rel="noopener noreferrer" className="platform-btn" style={{ padding: "10px 20px", borderRadius: 10, background: "rgba(255,255,255,0.04)", border: "1px solid rgba(255,255,255,0.08)", display: "flex", alignItems: "center", gap: 8, boxShadow: "0 4px 12px rgba(0,0,0,0.3)", textDecoration: "none", }}>
@@ -595,9 +593,9 @@ export default function Website() {
           </FadeIn>
           <div style={{ background: "rgba(255,255,255,0.02)", border: "1px solid rgba(255,255,255,0.06)", borderRadius: 20, overflow: "hidden" }}>
             {episodes === null ? (
-              <div style={{ padding: "32px 28px", textAlign: "center", color: "#5A6B85", fontSize: 14 }}>Loading episodes</div>
+              <div style={{ padding: "32px 28px", textAlign: "center", color: "#8B9BB4", fontSize: 14 }}>Loading episodes</div>
             ) : episodes.length === 0 ? (
-              <div style={{ padding: "32px 28px", textAlign: "center", color: "#5A6B85", fontSize: 14 }}>
+              <div style={{ padding: "32px 28px", textAlign: "center", color: "#8B9BB4", fontSize: 14 }}>
                 Couldn't load episodes. <a href={`https://www.buzzsprout.com/2592972`} target="_blank" rel="noopener noreferrer" style={{ color: "#C9973A" }}>Listen on Buzzsprout </a>
               </div>
             ) : (
@@ -605,12 +603,12 @@ export default function Website() {
                 <FadeIn key={ep.ep + i} delay={i * 0.07}>
                   <a href={ep.link} target="_blank" rel="noopener noreferrer" style={{ textDecoration: "none", color: "inherit" }}>
                     <div className="ep-row ep-row-pad" style={{ padding: "20px 28px", borderBottom: i < episodes.length - 1 ? "1px solid rgba(255,255,255,0.05)" : "none", display: "flex", alignItems: "center", gap: 20, background: "transparent" }}>
-                      <div style={{ width: 40, height: 40, borderRadius: 10, background: "rgba(255,255,255,0.06)", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0, fontSize: 14, color: "#5A6B85", transition: "all 0.2s" }}> </div>
+                      <div style={{ width: 40, height: 40, borderRadius: 10, background: "rgba(255,255,255,0.06)", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0, fontSize: 14, color: "#8B9BB4", transition: "all 0.2s" }}> </div>
                       <div style={{ flex: 1, minWidth: 0 }}>
-                        <div style={{ fontSize: 11, color: "#3A4D65", marginBottom: 4, letterSpacing: "0.06em" }}>EP. {ep.ep}</div>
+                        <div style={{ fontSize: 11, color: "#7C8CA6", marginBottom: 4, letterSpacing: "0.06em" }}>EP. {ep.ep}</div>
                         <div style={{ fontSize: 15, color: "#CBD5E8", fontWeight: 500 }}>{ep.title}</div>
                       </div>
-                      {ep.mins ? <div style={{ fontSize: 12, color: "#3A4D65", flexShrink: 0 }}>{ep.mins} min</div> : null}
+                      {ep.mins ? <div style={{ fontSize: 12, color: "#7C8CA6", flexShrink: 0 }}>{ep.mins} min</div> : null}
                     </div>
                   </a>
                 </FadeIn>
@@ -627,7 +625,7 @@ export default function Website() {
             <div style={{ textAlign: "center", marginBottom: 48 }}>
               <div style={{ fontSize: 11, color: "#C9973A", textTransform: "uppercase", letterSpacing: "0.15em", marginBottom: 14 }}>Watch on YouTube</div>
               <h2 className="h-section" style={{ fontFamily: "'Cormorant Garamond',serif", fontSize: 48, color: "#E8D5A3", fontWeight: 700, marginBottom: 14 }}>See the Conversations</h2>
-              <p style={{ fontSize: 16, color: "#5A6B85", maxWidth: 540, margin: "0 auto" }}>Every episode, available as video. Subscribe to never miss a release.</p>
+              <p style={{ fontSize: 16, color: "#8B9BB4", maxWidth: 540, margin: "0 auto" }}>Every episode, available as video. Subscribe to never miss a release.</p>
             </div>
           </FadeIn>
           <FadeIn delay={0.1}>
@@ -648,20 +646,20 @@ export default function Website() {
       </section>
 
       {/* BOOK */}
-      <section className="section-pad" style={{ padding: "100px 40px", background: "rgba(255,255,255,0.02)", borderTop: "1px solid rgba(255,255,255,0.05)" }}>
+      <section id="book" className="section-pad" style={{ padding: "100px 40px", background: "rgba(255,255,255,0.02)", borderTop: "1px solid rgba(255,255,255,0.05)" }}>
         <div className="g-2col" style={{ maxWidth: 1140, margin: "0 auto", display: "grid", gridTemplateColumns: "1fr 1fr", gap: 80, alignItems: "center" }}>
           <FadeIn>
             <div>
               <div style={{ fontSize: 11, color: "#C9973A", textTransform: "uppercase", letterSpacing: "0.15em", marginBottom: 14 }}>Coming Soon</div>
               <h2 className="h-book" style={{ fontFamily: "'Cormorant Garamond',serif", fontSize: 52, color: "#E8D5A3", fontWeight: 700, lineHeight: 1.1, marginBottom: 20 }}>The Book is<br /><span style={{ fontStyle: "italic" }}>Coming.</span></h2>
-              <p style={{ fontSize: 16, color: "#5A6B85", lineHeight: 1.75, marginBottom: 32 }}>
+              <p style={{ fontSize: 16, color: "#8B9BB4", lineHeight: 1.75, marginBottom: 32 }}>
                 Everything you've heard on the podcast the Forever Fund, the Kids House strategy, the debt payoff system in one complete guide for parents who want to build real generational wealth.
               </p>
               <div style={{ marginBottom: 24 }}>
                 <div style={{ fontSize: 13, color: "#8B9BB4", marginBottom: 14 }}>Join the waitlist. Get early access + founding reader pricing.</div>
                 <EmailCapture label="Join Waitlist" placeholder="your@email.com" dark formId={MAILCHIMP_LIST_ID} successMessage=" You're on the waitlist we'll be in touch." />
               </div>
-              <div style={{ fontSize: 12, color: "#3A4D65" }}>1,200+ already on the waitlist</div>
+              <div style={{ fontSize: 12, color: "#7C8CA6" }}>1,200+ already on the waitlist</div>
             </div>
           </FadeIn>
           <FadeIn delay={0.2}>
@@ -674,7 +672,7 @@ export default function Website() {
                   Buy Your<br />Kids<br /><span style={{ fontStyle: "italic" }}>A House</span>
                 </div>
                 <div style={{ width: 40, height: 2, background: "#C9973A", margin: "0 auto 20px" }} />
-                <div style={{ fontSize: 12, color: "#5A6B85", letterSpacing: "0.06em" }}>The Complete Generational Wealth Playbook</div>
+                <div style={{ fontSize: 12, color: "#8B9BB4", letterSpacing: "0.06em" }}>The Complete Generational Wealth Playbook</div>
                 <div style={{ position: "absolute", bottom: 0, left: 0, right: 0, height: 3, background: "linear-gradient(90deg,transparent,#C9973A,transparent)" }} />
               </div>
               <div style={{ position: "absolute", top: 20, right: -16, background: "linear-gradient(135deg,#C9973A,#A07828)", borderRadius: 10, padding: "10px 16px", fontSize: 12, color: "#0D1B2E", fontWeight: 700, boxShadow: "0 6px 20px rgba(201,151,58,0.4)" }}>Coming Late 2026</div>
@@ -689,7 +687,7 @@ export default function Website() {
           <FadeIn>
             <div style={{ fontSize: 11, color: "#C9973A", textTransform: "uppercase", letterSpacing: "0.15em", marginBottom: 14 }}>Now Available</div>
             <h2 className="h-section" style={{ fontFamily: "'Cormorant Garamond',serif", fontSize: 48, color: "#E8D5A3", fontWeight: 700, marginBottom: 20 }}>The BYKAH App</h2>
-            <p style={{ fontSize: 17, color: "#5A6B85", lineHeight: 1.75, maxWidth: 560, margin: "0 auto 40px" }}>Track your Forever Fund, budget your 50/30/20, run the house and car calculators - all in one place.</p>
+            <p style={{ fontSize: 17, color: "#8B9BB4", lineHeight: 1.75, maxWidth: 560, margin: "0 auto 40px" }}>Track your Forever Fund, budget your 50/30/20, run the house and car calculators - all in one place.</p>
             <button className="cta-btn" onClick={() => window.open("https://app.buyyourkidsahouse.com", "_blank")} style={{ padding: "16px 44px", borderRadius: 12, border: "none", background: "#C9973A", color: "#0A1628", fontFamily: "'DM Sans',sans-serif", fontWeight: 700, fontSize: 16, boxShadow: "0 8px 32px rgba(201,151,58,0.35)" }}>Open the App</button>
           </FadeIn>
         </div>
@@ -711,7 +709,7 @@ export default function Website() {
           <div key={tier.name} style={{ background: "rgba(255,255,255,0.04)", border: "1px solid rgba(201,151,58,0.25)", borderRadius: 16, padding: "32px 28px", flex: "1", minWidth: 240, maxWidth: 320, textAlign: "left" }}>
             <div style={{ fontFamily: "'Cormorant Garamond',serif", fontSize: 22, color: "#E8D5A3", fontWeight: 700, marginBottom: 8 }}>{tier.name}</div>
             <div style={{ fontFamily: "'Cormorant Garamond',serif", fontSize: 32, color: "#C9973A", fontWeight: 700, marginBottom: 12 }}>{tier.price}</div>
-            <p style={{ fontSize: 14, color: "#5A6B85", lineHeight: 1.7 }}>{tier.desc}</p>
+            <p style={{ fontSize: 14, color: "#8B9BB4", lineHeight: 1.7 }}>{tier.desc}</p>
           </div>
         ))}
       </div>
@@ -730,7 +728,7 @@ export default function Website() {
             <h2 className="h-final" style={{ fontFamily: "'Cormorant Garamond',serif", fontSize: 52, color: "#E8D5A3", fontWeight: 700, lineHeight: 1.1, marginBottom: 20 }}>
               The best time to start<br />was when they were born.<br /><span style={{ fontStyle: "italic", color: "#C9973A" }}>The second best is now.</span>
             </h2>
-            <p style={{ fontSize: 16, color: "#5A6B85", lineHeight: 1.75, marginBottom: 44 }}>Download the free tools, listen to the podcast, and build the plan that changes your family's future.</p>
+            <p style={{ fontSize: 16, color: "#8B9BB4", lineHeight: 1.75, marginBottom: 44 }}>Download the free tools, listen to the podcast, and build the plan that changes your family's future.</p>
             <div className="cta-button-row" style={{ display: "flex", gap: 14, justifyContent: "center", flexWrap: "wrap" }}>
               <button className="cta-btn" style={{ padding: "16px 40px", borderRadius: 12, border: "none", background: "linear-gradient(135deg,#C9973A,#A07828)", color: "#0D1B2E", fontFamily: "'DM Sans',sans-serif", fontWeight: 700, fontSize: 16, boxShadow: "0 8px 32px rgba(201,151,58,0.35)", }} onClick={() => { var el = document.getElementById('free-tools'); if (el) el.scrollIntoView({behavior:'smooth'}); }}>Get the Free Tools </button>
               <button className="cta-btn" style={{ padding: "16px 40px", borderRadius: 12, border: "1px solid rgba(255,255,255,0.1)", background: "rgba(255,255,255,0.04)", color: "#CBD5E8", fontFamily: "'DM Sans',sans-serif", fontWeight: 500, fontSize: 16, cursor: "pointer", }}>Try the App Free</button>
@@ -746,13 +744,12 @@ export default function Website() {
         <div className="footer-flex" style={{ maxWidth: 1140, margin: "0 auto", display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: 20 }}>
           <div>
             <div style={{ fontFamily: "'Cormorant Garamond',serif", fontSize: 18, color: "#E8D5A3", fontWeight: 700 }}>Buy Your Kids A House</div>
-            <div style={{ fontSize: 12, color: "#3A4D65", marginTop: 4 }}> 2025 For educational purposes only. Not financial advice.</div>
+            <div style={{ fontSize: 12, color: "#7C8CA6", marginTop: 4 }}>© {new Date().getFullYear()} Buy Your Kids A House. For educational purposes only. Not financial advice.</div>
           </div>
           <div style={{ display: "flex", gap: 32 }}>
-            {["Privacy", "Terms", "Contact", "YouTube", "Instagram"].map(l => (
-              <span key={l} style={{ fontSize: 13, color: "#3A4D65", cursor: "pointer", transition: "color 0.2s" }}
-                onMouseEnter={e => e.target.style.color = "#C9973A"}
-                onMouseLeave={e => e.target.style.color = "#3A4D65"}>{l}</span>
+            {[["Contact", "mailto:buyyourkidsahouse@gmail.com"], ["YouTube", YOUTUBE_CHANNEL_URL], ["Instagram", "https://www.instagram.com/buyyourkidsahouse"], ["TikTok", "https://www.tiktok.com/@buyyourkidsahouse"]].map(([l, href]) => (
+              <a key={l} href={href} className="footer-link" style={{ fontSize: 13, textDecoration: "none" }}
+                {...(href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}>{l}</a>
             ))}
           </div>
         </div>
